@@ -3,6 +3,10 @@ Offline, local-first document-to-Markdown converter powered by MarkItDown and Te
 
 A private Windows app that converts supported documents to Markdown. Files remain on the computer. It uses Microsoft MarkItDown for standard files and local Tesseract OCR only for PDFs that do not contain extractable text.
 
+## Download
+
+For normal use, download **`MarkItDownDesktop-win64.zip`** from the repository's [Releases](../../releases) page, extract it, and double-click `MarkItDownDesktop.exe`. The release bundle includes Python dependencies and Tesseract; no separate Python or OCR installation is required.
+
 ## Use the app
 
 1. Start the application.
