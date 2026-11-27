@@ -33,8 +33,10 @@ jobs:
         shell: pwsh
         run: |
           pyinstaller --noconfirm --windowed --name MarkItDownDesktop --collect-all markitdown --collect-all pymupdf src/markitdown_desktop/app.py
-          $tesseract = Get-Command tesseract -ErrorAction Stop
-          $tesseractHome = Split-Path $tesseract.Source -Parent
+          $tesseractHome = 'C:\Program Files\Tesseract-OCR'
+          if (-not (Test-Path -LiteralPath (Join-Path $tesseractHome 'tesseract.exe'))) {
+            throw "Bundled Tesseract was not found at $tesseractHome"
+          }
           Copy-Item -LiteralPath $tesseractHome -Destination 'dist\MarkItDownDesktop\tesseract' -Recurse -Force
           New-Item -ItemType Directory -Path release -Force | Out-Null
           Compress-Archive -Path 'dist\MarkItDownDesktop\*' -DestinationPath 'release\MarkItDownDesktop-win64.zip' -Force
