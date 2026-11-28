@@ -42,10 +42,13 @@ def configure_tesseract() -> None:
     """Prefer the OCR binary bundled beside the packaged executable."""
     configured = os.environ.get("TESSERACT_CMD")
     bundled = Path(sys.executable).resolve().parent / "tesseract" / "tesseract.exe"
+    installed = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Tesseract-OCR" / "tesseract.exe"
     if configured:
         pytesseract.pytesseract.tesseract_cmd = configured
     elif getattr(sys, "frozen", False) and bundled.is_file():
         pytesseract.pytesseract.tesseract_cmd = str(bundled)
+    elif installed.is_file():
+        pytesseract.pytesseract.tesseract_cmd = str(installed)
 
 
 @dataclass
